@@ -49,7 +49,7 @@ CineFlix/
 ▶️ How to Run the Project
 There are two ways to use CineFlix:
 
-✅ METHOD 1: Run Locally on Your Computer
+### ✅ METHOD 1: Run Locally on Your Computer
 This method is for users who want to download and run the project locally.
 
 🔹 Prerequisites
@@ -88,7 +88,7 @@ Bash
 python app.py
 6️⃣ Open browser Go to: http://localhost:5000
 
-🌐 METHOD 2: Use the Hosted Online Version (Recommended)
+### 🌐 METHOD 2: Use the Hosted Online Version (Recommended)
 This project is deployed on Hugging Face Spaces, so no installation is required.
 
 👉 Just open the link in any browser: https://huggingface.co/spaces/Nirab104/CineFlix
