@@ -34,6 +34,7 @@ This project was developed as a **university / academic project**.
 
 ## 📂 Project Structure
 
+```text
 CineFlix/
 ├── app.py
 ├── recommender_bridge.py
@@ -42,62 +43,58 @@ CineFlix/
 ├── requirements.txt
 ├── Dockerfile
 ├── start.sh
-├── static/
-│ ├── index.html
-│ └── placeholder.png
+└── static/
+    ├── index.html
+    └── placeholder.png
+▶️ How to Run the Project
+There are two ways to use CineFlix:
 
+✅ METHOD 1: Run Locally on Your Computer
+This method is for users who want to download and run the project locally.
 
----
+🔹 Prerequisites
+Python 3.9 or higher
 
-# ▶️ How to Run the Project
+Internet connection (for poster images)
 
-There are **two ways** to use CineFlix:
+🔹 Steps
+1️⃣ Download or clone the repository
 
----
-
-## ✅ METHOD 1: Run Locally on Your Computer
-
-This method is for users who want to **download and run the project locally**.
-
-### 🔹 Prerequisites
-- Python 3.9 or higher
-- Internet connection (for poster images)
-
----
-
-### 🔹 Steps
-
-1️⃣ **Download or clone the repository**
-```bash
-git clone https://github.com/Nirab410/CineFlix.git
+Bash
+git clone [https://github.com/Nirab410/CineFlix.git](https://github.com/Nirab410/CineFlix.git)
 Or download as ZIP and extract.
 
 2️⃣ Open terminal in the project folder
 
 3️⃣ Create a virtual environment
 
+Bash
 python -m venv .venv
 Activate it (Windows):
 
+Bash
 .venv\Scripts\activate
+Activate it (Mac/Linux):
+
+Bash
+source .venv/bin/activate
 4️⃣ Install dependencies
 
+Bash
 pip install -r requirements.txt
 5️⃣ Run the application
 
+Bash
 python app.py
-6️⃣ Open browser
+6️⃣ Open browser Go to: http://localhost:5000
 
-http://localhost:5000
-🎉 The app will run locally.
-
-**🌐 METHOD 2: Use the Hosted Online Version (Recommended)**
+🌐 METHOD 2: Use the Hosted Online Version (Recommended)
 This project is deployed on Hugging Face Spaces, so no installation is required.
 
-👉 Just open the link in any browser:
+👉 Just open the link in any browser: https://huggingface.co/spaces/Nirab104/CineFlix
 
-https://huggingface.co/spaces/Nirab104/CineFlix
 Features:
+
 Works on mobile & desktop
 
 No setup required
@@ -115,10 +112,10 @@ Movie posters are fetched dynamically using TMDB API.
 
 Docker support is included for containerized deployment.
 
-**📄 License**
+📄 License
 This project is licensed under the MIT License.
 
-**👨‍🎓 Author**
-Md Siyamul Nirab
-Computer Science & Engineering Student
+👨‍🎓 Author
+Md Siyamul Nirab Computer Science & Engineering Student
+
 University Project – AI / ML Lab
