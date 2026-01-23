@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Recommender</title>
+  <style>
+    :root { font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .card {
+      background: #111827;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 16px; color: #94a3b8; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0b1220;
+      color: #e2e8f0;
+      outline: none;
+    }
+    button {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 0;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { margin-top: 12px; color: #cbd5e1; font-size: 14px; }
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .movie {
+      background: #0b1220;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .movie img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #111827;
+    }
+    .movie .title {
+      padding: 10px;
+      font-size: 14px;
+      line-height: 1.2;
+      color: #e2e8f0;
+      min-height: 44px;
+    }
+    .footer { margin-top: 18px; color: #64748b; font-size: 12px; }
+    .badge { display:inline-block; padding: 4px 8px; border-radius: 999px; background:#1f2937; color:#93c5fd; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🎬 Movie Recommendation System</h1>
+      <p>Type a movie name exactly like in your dataset (example: <span class="badge">Inception</span>, <span class="badge">Avatar</span>)</p>
+
+      <div class="row">
+        <input id="movieInput" placeholder="Enter a movie name..." />
+        <button id="btn">Recommend</button>
+      </div>
+
+      <div id="status" class="status"></div>
+      <div id="grid" class="grid"></div>
+
+      <div class="footer">
+        Posters are fetched live from TMDB. If not found, a placeholder is shown.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("movieInput");
+    const btn = document.getElementById("btn");
+    const statusEl = document.getElementById("status");
+    const grid = document.getElementById("grid");
+
+    function setStatus(msg) {
+      statusEl.textContent = msg || "";
+    }
+
+    function renderMovies(items) {
+      grid.innerHTML = "";
+      items.forEach(m => {
+        const div = document.createElement("div");
+        div.className = "movie";
+        div.innerHTML = `
+          <img src="${m.poster}" alt="Poster" onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'">
+          <div class="title">${m.title}</div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    async function recommend() {
+      const movie = input.value.trim();
+      if (!movie) {
+        setStatus("Please enter a movie name.");
+        return;
+      }
+
+      btn.disabled = true;
+      setStatus("Loading recommendations... (first run may take longer)");
+      grid.innerHTML = "";
+
+      try {
+        const res = await fetch("/api/recommend", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ movie })
+        });
+
+        const data = await res.json();
+
+        if (!data.found) {
+          setStatus(`Sorry, "${data.query}" was not found. Check spelling exactly as dataset.`);
+          return;
+        }
+
+        if (!data.results || data.results.length === 0) {
+          setStatus("No recommendations returned.");
+          return;
+        }
+
+        setStatus(`Top recommendations for "${data.query}":`);
+        renderMovies(data.results);
+      } catch (e) {
+        setStatus("Error: Could not reach backend. Check server logs.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    btn.addEventListener("click", recommend);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") recommend();
+    });
+  </script>
+</body>
+</html>
