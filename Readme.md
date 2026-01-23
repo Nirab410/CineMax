@@ -7,7 +7,7 @@ The system also fetches **movie posters dynamically from TMDB API**, making the 
 
 ---
 
-##🚀 Project Purpose
+## 🚀 Project Purpose
 
 The main goal of this project is to demonstrate:
 - Natural Language Processing (NLP) in real-world applications
@@ -19,7 +19,7 @@ This project was developed as a **university / academic project**.
 
 ---
 
-##🛠️ Technologies Used
+## 🛠️ Technologies Used
 
 - **Python**
 - **Flask** (Backend web framework)
@@ -32,8 +32,9 @@ This project was developed as a **university / academic project**.
 
 ---
 
-##📂 Project Structure
+## 📂 Project Structure
 
+```text
 CineFlix/
 ├── app.py
 ├── recommender_bridge.py
@@ -48,7 +49,7 @@ CineFlix/
 ▶️ How to Run the Project
 There are two ways to use CineFlix:
 
-###✅ METHOD 1: Run Locally on Your Computer
+**✅METHOD 1: Run Locally on Your Computer**
 This method is for users who want to download and run the project locally.
 
 🔹 Prerequisites
@@ -87,7 +88,7 @@ Bash
 python app.py
 6️⃣ Open browser Go to: http://localhost:5000
 
-###🌐 METHOD 2: Use the Hosted Online Version (Recommended)
+**✅METHOD 2: Use the Hosted Online Version (Recommended)**
 This project is deployed on Hugging Face Spaces, so no installation is required.
 
 👉 Just open the link in any browser: https://huggingface.co/spaces/Nirab104/CineFlix
@@ -115,6 +116,6 @@ Docker support is included for containerized deployment.
 This project is licensed under the MIT License.
 
 👨‍🎓 Author
-Md Siyamul Nirab Computer Science & Engineering Student
-
+Md Siyamul Nirab 
+Computer Science & Engineering Student
 University Project – AI / ML Lab
