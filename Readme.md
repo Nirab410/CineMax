@@ -1,32 +1,34 @@
 # 🎬 CineFlix – Movie Recommendation System
 
-CineFlix is an interactive **movie recommendation web application** developed using **Python, NLP, and Flask**.  
-It recommends movies based on user input using **TF-IDF vectorization and cosine similarity** and displays **movie posters dynamically using the TMDB API**.
+CineFlix is an interactive **movie recommendation web application** built using **Python, NLP, and Flask**.  
+It recommends movies based on user input using **TF-IDF vectorization and cosine similarity**.
 
-This project was built as a **university / academic AI & ML lab project**.
+The system also fetches **movie posters dynamically from TMDB API**, making the user experience more engaging.
 
 ---
 
-## 🎯 Project Purpose
+## 🚀 Project Purpose
 
-The purpose of this project is to:
-- Demonstrate a **content-based recommendation system**
-- Apply **Natural Language Processing (NLP)** techniques
-- Integrate **backend and frontend** in a full-stack ML application
-- Deploy a machine learning application on a **cloud platform**
+The main goal of this project is to demonstrate:
+- Natural Language Processing (NLP) in real-world applications
+- Content-based recommendation systems
+- Backend–frontend integration using Flask
+- Deployment of a machine learning application on cloud platforms
+
+This project was developed as a **university / academic project**.
 
 ---
 
 ## 🛠️ Technologies Used
 
 - **Python**
-- **Flask** – backend framework
-- **HTML, CSS, JavaScript** – frontend
-- **Scikit-learn** – TF-IDF & cosine similarity
-- **Pandas, NumPy** – data processing
-- **TMDB API** – movie poster fetching
-- **Docker** – containerization
-- **Hugging Face Spaces** – free cloud hosting
+- **Flask** (Backend web framework)
+- **HTML, CSS, JavaScript** (Frontend)
+- **Scikit-learn** (TF-IDF, cosine similarity)
+- **Pandas & NumPy** (Data processing)
+- **TMDB API** (Movie poster fetching)
+- **Docker** (Deployment)
+- **Hugging Face Spaces** (Free cloud hosting)
 
 ---
 
@@ -47,43 +49,28 @@ CineFlix/
 
 ---
 
-# ▶️ How to Use the Project
+# ▶️ How to Run the Project
 
 There are **two ways** to use CineFlix:
 
 ---
 
-## ✅ Method 1: Run on Local System
+## ✅ METHOD 1: Run Locally on Your Computer
 
-This method is for users who want to **download and run the project on their own computer**.
+This method is for users who want to **download and run the project locally**.
 
 ### 🔹 Prerequisites
-- Python 3.9 or later
+- Python 3.9 or higher
 - Internet connection (for poster images)
 
 ---
 
 ### 🔹 Steps
 
-1️⃣ **Clone or download the repository**
+1️⃣ **Download or clone the repository**
 ```bash
 git clone https://github.com/Nirab410/CineFlix.git
-## ✅ Method 1: Run on Local System
-
-This method is for users who want to **download and run the project on their own computer**.
-
-### 🔹 Prerequisites
-- Python 3.9 or later
-- Internet connection (for poster images)
-
----
-
-### 🔹 Steps
-
-1️⃣ **Clone or download the repository**
-```bash
-git clone https://github.com/Nirab410/CineFlix.git
-Or download the ZIP file and extract it.
+Or download as ZIP and extract.
 
 2️⃣ Open terminal in the project folder
 
@@ -102,37 +89,36 @@ python app.py
 6️⃣ Open browser
 
 http://localhost:5000
-🎉 The application will now run locally.
+🎉 The app will run locally.
 
-🌐 Method 2: Use the Online Hosted Version (Recommended)
-The project is deployed on Hugging Face Spaces, so no installation is required.
+**🌐 METHOD 2: Use the Hosted Online Version (Recommended)**
+This project is deployed on Hugging Face Spaces, so no installation is required.
 
-👉 Simply open the link below in any browser:
+👉 Just open the link in any browser:
 
-https://nirab104-cineflix.hf.space
-✔ Features
+https://huggingface.co/spaces/Nirab104/CineFlix
+Features:
+Works on mobile & desktop
+
 No setup required
 
-Works on mobile and desktop
+Public access
 
-Publicly accessible
-
-Runs independently of the developer’s computer
+Runs independently of the developer’s PC
 
 Note: On free hosting, the app may take 1–2 minutes to load initially if it was inactive.
 
-📌 Additional Notes
-The dataset is large (~265MB), so the first startup may take some time.
+📌 Notes
+The dataset is large (~265MB), so first startup may take some time.
 
-Movie posters are fetched dynamically using the TMDB API.
+Movie posters are fetched dynamically using TMDB API.
 
 Docker support is included for containerized deployment.
 
-📄 License
+**📄 License**
 This project is licensed under the MIT License.
 
-👨‍🎓 Author
+**👨‍🎓 Author**
 Md Siyamul Nirab
 Computer Science & Engineering Student
-AI / ML Lab Project
-
+University Project – AI / ML Lab
