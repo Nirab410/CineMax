@@ -61,7 +61,7 @@ Internet connection (for poster images)
 1️⃣ Download or clone the repository
 
 Bash
-git clone [https://github.com/Nirab410/CineFlix.git](https://github.com/Nirab410/CineFlix.git)
+git clone [https://github.com/Nirab410/CineFlix.git](https://github.com/Nirab410/CineFlix.git]
 Or download as ZIP and extract.
 
 2️⃣ Open terminal in the project folder
